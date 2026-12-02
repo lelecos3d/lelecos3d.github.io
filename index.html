@@ -65,6 +65,7 @@ h2{font-size:36px;margin:0 0 8px;font-weight:700;letter-spacing:-.3px}
 .n-sh{--c:#17171C;--c2:#F2C94C;--ink:#17171C}
 .n-grinch{--c:#3F7F2F;--c2:#C5E8A8;--ink:#17301A}
 .n-f1{--c:#D8201A;--c2:#F2C94C;--ink:#17171C}
+.n-ano{--c:#B8892B;--c2:#F2D78A;--ink:#2B1810}
 .cat{background:var(--c)}
 .cat .t u{color:var(--c2)}
 .filters{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
@@ -98,12 +99,13 @@ h2{font-size:36px;margin:0 0 8px;font-weight:700;letter-spacing:-.3px}
 .card.n-grinch{background:#EEF7E6;border-color:#cfe5bd;color:#1F3B16}
 .card.n-grinch .btn.small{background:#3F7F2F;color:#fff}
 .card.n-natal .btn.small{background:#9E2B25;color:#fff}
+.card.n-ano .btn.small{background:#B8892B;color:#fff}
 .orders{display:flex;gap:8px}
 .orders .btn.small{flex:1;padding:0 10px;font-size:15px}
 .card .btn.small.wa,.btn.wa{background:#25D366;color:#06371A}
 .card .btn.small.ig,.btn.ig{background:#fff;color:#B0206F;border:2px solid #C13584}
 .card.n-sh .btn.small.ig{background:transparent;color:#F5F1E8;border-color:#F5F1E8}
-.card.n-sh .btn.small.wa,.card.n-grinch .btn.small.wa,.card.n-natal .btn.small.wa{background:#25D366;color:#06371A}
+.card.n-sh .btn.small.wa,.card.n-grinch .btn.small.wa,.card.n-natal .btn.small.wa,.card.n-ano .btn.small.wa{background:#25D366;color:#06371A}
 .btn.wa:hover{background:#3BE27A}
 .thumbs{display:flex;gap:6px;padding:10px 14px 0;flex-wrap:wrap}
 .thumb{width:48px;height:48px;padding:0;border-radius:10px;overflow:hidden;border:2px solid transparent;cursor:pointer;background:var(--cream2)}
@@ -346,13 +348,21 @@ var PRODUCTS = [
  {name:'Anjo luminária de malha com auréola', img:'enc-anjo-malha', alt:'Anjo luminária de malha com auréola', niche:'Natal', type:DECO, tag:'Sob encomenda', desc:'Anjo com corpo em malha de losangos, asas lisas e auréola dourada.'},
  {name:'Trio de luminárias: Noel, rena e boneco de neve', img:'enc-trio-luminarias-fofas', alt:'Trio de luminárias: Noel, rena e boneco de neve', niche:'Natal', type:DECO, tag:'Sob encomenda', desc:'Três bonequinhos sentados que acendem por dentro, com gorro, presente e estrela.'},
  {name:'Natividade minimalista', img:'enc-natividade', alt:'Natividade minimalista', niche:'Natal', type:DECO, tag:'Sob encomenda', desc:'Sagrada Família em estilo minimalista, com José, Maria e o menino Jesus.'},
+ {name:'Óculos de festa 2027', img:'enc-oculos-2027', alt:'Óculos de festa 2027', niche:'Ano Novo', type:DECO, tag:'Sob encomenda', desc:'Óculos de festa de Ano Novo: um com “Happy New Year 2027” e outro dourado com foguetes e taças.'},
+ {name:'Letreiro 2027 (Adeus 2026)', img:'enc-letreiro-adeus-2026', alt:'Letreiro 2027 (Adeus 2026)', niche:'Ano Novo', type:DECO, tag:'Sob encomenda', desc:'Letreiro 2027 em que o 6 se desmancha e vira o 7, com “Goodbye 2026” na base.'},
+ {name:'Gnomos de Ano Novo', img:'enc-gnomos-ano-novo', alt:'Gnomos de Ano Novo', niche:'Ano Novo', type:DECO, tag:'Sob encomenda', desc:'Quatro gnomos de contorno vazado com taça, trevo, porquinho e sparklers, em pé na base.'},
+ {name:'Cena de Natal com árvore e cervos', img:'enc-cena-cervos-arvore', alt:'Cena de Natal com árvore e cervos', niche:'Natal', type:DECO, tag:'Sob encomenda', desc:'Árvore de Natal com estrela, cervo, corça e filhote deitado, em base redonda.'},
+ {name:'Porta-guardanapo 2027', img:'enc-porta-guardanapo-2027', alt:'Porta-guardanapo 2027', niche:'Ano Novo', type:DECO, tag:'Sob encomenda', desc:'Argola de guardanapo com “2027” em relevo, para a mesa da ceia.'},
+ {name:'Porta-velinhas brinde de Ano Novo', img:'enc-porta-velinhas-brinde', alt:'Porta-velinhas brinde de Ano Novo', niche:'Ano Novo', type:DECO, tag:'Sob encomenda', desc:'Garrafas e taças vazadas com “Happy New Year” e base para 3 velinhas.'},
+ {name:'Letreiro 2027 Feliz Ano Novo', img:'enc-feliz-ano-novo-2027', alt:'Letreiro 2027 Feliz Ano Novo', niche:'Ano Novo', type:DECO, tag:'Sob encomenda', desc:'Letreiro 2027 dourado com “Feliz Ano Novo” em letra cursiva branca.'},
 ];
 
 var NICHES = {
   'Natal':{cover:'arvore',cls:'n-natal',line:'Enfeites, mesa posta e decoração'},
   'Super-heróis':{cover:'batman-1',cls:'n-sh',line:'Estátuas e bustos'},
   'Grinch':{cover:'grinch',cls:'n-grinch',line:'Verde e cheio de personalidade'},
-  'Fórmula 1':{cover:'f1-calendario-1',cls:'n-f1',line:'Circuitos e calendário da temporada'}
+  'Fórmula 1':{cover:'f1-calendario-1',cls:'n-f1',line:'Circuitos e calendário da temporada'},
+  'Ano Novo':{cover:'enc-feliz-ano-novo-2027',cls:'n-ano',line:'Letreiros, brindes e mesa da virada'}
 };
 var sel = {niche:'Todos', type:'Todos'};
 function uniq(k,list){var r=['Todos'];(list||PRODUCTS).forEach(function(p){if(r.indexOf(p[k])<0)r.push(p[k]);});return r;}
