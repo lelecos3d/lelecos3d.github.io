@@ -155,6 +155,10 @@ h1{font-size:46px}
 .promo p{margin:0 0 14px;font-size:18px;color:#F1DFCB}
 .promo .price{font-size:44px;font-weight:700;color:var(--gold);line-height:1;margin:0 0 16px}
 @media(min-width:720px){.promo .wrap{grid-template-columns:1fr 1fr;gap:36px}.promo img{max-height:520px}.promo h2{font-size:40px}}
+#wsel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center}
+#wsel.on{display:flex}#wsel div{background:#fbeedd;border-radius:18px;padding:20px;width:min(320px,90%);text-align:center;font-family:inherit}
+#wsel b{display:block;margin-bottom:12px;color:#3a1e12}#wsel a{display:block;margin:8px 0;padding:12px;border-radius:12px;background:#25d366;color:#fff;font-weight:700;text-decoration:none}
+#wsel button{margin-top:6px;border:0;background:none;color:#3a1e12;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -511,6 +515,13 @@ render();
 document.querySelectorAll('[data-wa]').forEach(function(a){a.href=wa(a.getAttribute('data-wa'));a.target='_blank';a.rel='noopener';});
 document.querySelectorAll('[data-ig]').forEach(function(a){igClick(a,a.getAttribute('data-ig'));});
 var fab=document.getElementById('fab');var fm='Olá! Vi o site da Lelecos 3D e quero fazer um pedido.';fab.href=wa(fm);fab.target='_blank';fab.rel='noopener';
+
+var CONTS=[['Gabi','5561999032081'],['Rafael','5561982478859'],['Raquel','5561982412967'],['Jair','556199619546']];
+var wsel=document.createElement('div');wsel.id='wsel';wsel.innerHTML='<div><b>Falar com quem?</b><span id="wlist"></span><button type="button">Fechar</button></div>';document.body.appendChild(wsel);
+wsel.addEventListener('click',function(e){if(e.target===wsel||e.target.tagName==='BUTTON')wsel.classList.remove('on');});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||a.href.indexOf('https://wa.me/'+WHATSAPP)!==0)return;e.preventDefault();
+var t=decodeURIComponent((a.href.split('text=')[1]||''));var h='';CONTS.forEach(function(c){h+='<a target="_blank" rel="noopener" href="https://wa.me/'+c[1]+'?text='+encodeURIComponent(t)+'">'+c[0]+'</a>';});
+document.getElementById('wlist').innerHTML=h;wsel.classList.add('on');});
 </script>
 </body>
 </html>
