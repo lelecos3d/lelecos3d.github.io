@@ -230,7 +230,7 @@ h1{font-size:46px}
 <span class="flabel">Tipo de peça</span><div class="chips" id="f-type"></div>
 </div>
 <div class="grid" id="grid"></div>
-<p class="soon">Algumas imagens são ilustrativas; cores e detalhes podem variar. Peças sem preço indicado: valor sob consulta.</p>
+<p class="soon">Algumas imagens são ilustrativas; cores e detalhes podem variar, e as peças estão disponíveis em outras cores. Peças sem preço indicado: valor sob consulta.</p>
 </div>
 </section>
 
@@ -320,12 +320,18 @@ var PRODUCTS = [
  {name:'Quadro calendário Fórmula 1 2027', price:'R$ 49,90', img:'f1-calendario-1', imgs:['f1-calendario-1','f1-calendario-2'], tall:1, alt:'Quadro preto com moldura vermelha mostrando os 24 circuitos da temporada de Fórmula 1 de 2027, cada um com nome e data', niche:F1, type:QUA, tag:'Preto e vermelho', desc:'Os 24 circuitos da temporada 2027 em relevo, com nome do local e data de cada corrida. Para pendurar ou apoiar na estante.'},
  {name:'Volante estilo F1 (add-on G920 e G923)', price:'R$ 90', img:'f1-volante', imgs:['f1-volante','f1-volante-arte'], tall:1, alt:'Volante de Fórmula 1 preto com manoplas vermelhas e escudo amarelo no centro, segurado na mão', niche:F1, type:ACE, tag:'Preto e vermelho', desc:'Decorativo e também funcional: serve como add-on para os volantes Logitech G920 e G923.'},
 
+ // Novos modelos (preço aprovado, arredondado)
+ {name:'Caixa de presente com laço para Ferrero Rocher', price:'R$ 11', noimg:1, alt:'Caixa de presente com laço para Ferrero Rocher', niche:'Natal', type:DOCES, tag:'Outras cores', desc:'Suporte em forma de caixa de presente com laço para 1 ou 2 Ferrero Rocher. Disponível em outras cores.'},
+ {name:'Porta-copos rolinho de canela', price:'R$ 12', noimg:1, alt:'Porta-copos rolinho de canela', niche:'Natal', type:MESA, tag:'Outras cores', desc:'Porta-copos com formato de rolinho de canela, para a mesa de Natal. Disponível em outras cores.'},
+ {name:'Kit Papai Noel com Ferrero Rocher', price:'R$ 20', noimg:1, alt:'Kit Papai Noel com Ferrero Rocher', niche:'Natal', type:DOCES, tag:'Outras cores', desc:'Papai Noel de presente com bombom Ferrero Rocher. Disponível em outras cores.'},
+ {name:'Trevo de Ano Novo 2027 com porta-bombom', price:'R$ 26', noimg:1, alt:'Trevo de Ano Novo 2027 com porta-bombom', niche:'Fim de Ano', type:DOCES, tag:'Outras cores', desc:'Trevo decorativo com o ano 2027 e suporte para bombom. Disponível em outras cores.'},
+ {name:'Suporte de chocolate de Natal', price:'R$ 5', noimg:1, alt:'Suporte de chocolate de Natal', niche:'Natal', type:DOCES, tag:'Outras cores', desc:'Papai Noel, rena ou boneco de neve segurando a barrinha de chocolate. Preço por unidade. Disponível em outras cores.'},
+ {name:'Mini bandeja de Natal personalizável', price:'R$ 13', noimg:1, alt:'Mini bandeja de Natal personalizável', niche:'Natal', type:DECO, tag:'Outras cores', desc:'Mini bandeja com mensagem de boas festas personalizável. Disponível em outras cores.'},
  // Sob encomenda (sem preço)
  {name:'Aro de Natal com cervo e luminária', img:'enc-aro-cervo', alt:'Aro de Natal com cervo e luminária', niche:'Natal', type:DECO, tag:'Sob encomenda',tall:1, desc:'Aro com cervo, pinheiro e estrela pendurada, com luminária de velinha no centro.'},
  {name:'Presépio em arco com velinhas', img:'enc-presepio-arco', alt:'Presépio em arco com velinhas', niche:'Natal', type:DECO, tag:'Sob encomenda', desc:'Presépio em arco de estrelas, com Sagrada Família, animais e pinheiros, para acender com velinhas.'},
  {name:'Trio de luminárias Papai Noel e gnomo', img:'enc-luminarias-trio', alt:'Trio de luminárias Papai Noel e gnomo', niche:'Natal', type:DECO, tag:'Sob encomenda',tall:1, desc:'Três luminárias com Papai Noel e gnomo, com estrelas vazadas e espaço para velinha.'},
  {name:'Porta-retrato árvore de Natal', img:'enc-portaretrato-arvore', alt:'Porta-retrato árvore de Natal', niche:'Natal', type:FOTO, tag:'Sob encomenda',tall:1, desc:'Árvore de Natal com moldura redonda para a sua foto, com base para ficar em pé.'},
- {name:'Suporte de papel toalha Papai Noel na chaminé', img:'enc-papel-toalha', alt:'Suporte de papel toalha Papai Noel na chaminé', niche:'Natal', type:DECO, tag:'Sob encomenda',tall:1, desc:'Suporte de papel toalha com as perninhas do Papai Noel saindo da chaminé.'},
  {name:'Gnomo luminária de tricô', img:'enc-gnomo-luminaria', alt:'Gnomo luminária de tricô', niche:'Natal', type:DECO, tag:'Sob encomenda',tall:1, desc:'Gnomo com gorro de tricô e estrelas vazadas, com espaço para velinha.'},
  {name:'Grinch na poltrona', img:'enc-grinch-poltrona', alt:'Grinch na poltrona', niche:'Grinch', type:DECO, tag:'Sob encomenda',tall:1, desc:'Grinch sentado de pernas cruzadas em poltrona vermelha.'},
  {name:'Árvore luminária com vila e trenó', img:'enc-arvore-vila', alt:'Árvore luminária com vila e trenó', niche:'Natal', type:DECO, tag:'Sob encomenda',tall:1, desc:'Árvore com vila, igreja e trenó do Papai Noel, com espaço para velinha.'},
@@ -483,7 +489,7 @@ function render(){
   PRODUCTS.filter(function(p){return (sel.niche==='Todos'||inN(p,sel.niche))&&(sel.type==='Todos'||p.type===sel.type);}).forEach(function(p){
     var c=document.createElement('article');c.className='card '+nm(p.niche).cls;
     var ph=document.createElement('div');ph.className='ph';if(p.tall){ph.style.aspectRatio='4/5';}
-    var im=document.createElement('img');im.src='img/'+p.img+'.jpg';im.alt=p.alt;if(p.fit){im.style.objectFit=p.fit;}im.loading='lazy';ph.appendChild(im);
+    var im=document.createElement('img');if(p.noimg){var soon=document.createElement('div');soon.style.cssText='width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:#6B3A2A;color:#FBEEDD;font-weight:700';soon.textContent='Foto em breve';ph.appendChild(soon);}else{im.src='img/'+p.img+'.jpg';im.alt=p.alt;if(p.fit){im.style.objectFit=p.fit;}im.loading='lazy';ph.appendChild(im);}
     var th=null;
     if(p.imgs&&p.imgs.length>1){
       th=document.createElement('div');th.className='thumbs';
